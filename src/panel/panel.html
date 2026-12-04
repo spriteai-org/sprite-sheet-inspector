@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>SpriteAI.io · Sprite Sheet Inspector</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <img class="mark" src="../icons/32.png" width="24" height="24" alt="">
+    <div class="brand">
+      <strong>SpriteAI.io</strong>
+      <span>Sprite Sheet Inspector</span>
+    </div>
+    <span class="chip" title="Images are read and processed on this device. Nothing is uploaded.">Local · No upload</span>
+  </header>
+
+  <main>
+    <!-- 1. Source -->
+    <section class="card" id="source" aria-labelledby="source-title">
+      <h2 id="source-title" class="sr-only">Sprite sheet</h2>
+      <label id="drop" class="drop" for="file">
+        <span class="drop-icon" aria-hidden="true"></span>
+        <strong>Drop a sprite sheet here</strong>
+        <span>or <u>choose a file</u> · paste with <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>V</kbd></span>
+        <small>PNG · WebP · JPG · GIF, plus an optional .json / Sparrow .xml atlas</small>
+      </label>
+      <p id="atlas-wait" class="hint" hidden></p>
+      <input id="file" class="sr-only" type="file" multiple accept="image/png,image/webp,image/jpeg,image/gif,.png,.webp,.jpg,.jpeg,.gif,.json,.xml,application/json,text/xml">
+
+      <div id="loaded" class="loaded" hidden>
+        <div class="loaded-main">
+          <strong id="file-name"></strong>
+          <span id="file-meta" class="meta"></span>
+          <span id="atlas-meta" class="meta" hidden></span>
+        </div>
+        <div class="loaded-actions">
+          <label class="btn small" for="file" title="Open another sheet or add an atlas file">Open…</label>
+          <button type="button" class="btn small ghost" id="clear" title="Close this sheet">✕</button>
+        </div>
+      </div>
+
+      <div id="web-note" class="note" hidden>
+        <img id="web-thumb" alt="" referrerpolicy="no-referrer">
+        <div>
+          <strong id="web-title">This site keeps its pixels private</strong>
+          <p id="web-text">Chrome lets the page show this image, but not let extensions read it (CORS). SpriteAI.io asks for no access to websites, so bring the image in yourself:</p>
+          <ol>
+            <li>Right-click the image → <b>Copy image</b>, then press <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>V</kbd> in this panel, or</li>
+            <li>drag the image from the page onto this panel, or</li>
+            <li><b>Save image as…</b> and drop the file here.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="samples" id="samples">
+        <span>Try a sample:</span>
+        <button type="button" class="link" data-sample="strip">Pixel strip</button>
+        <button type="button" class="link" data-sample="auto">Loose sprites</button>
+        <button type="button" class="link" data-sample="fnf">FNF Sparrow atlas</button>
+      </div>
+    </section>
+
+    <!-- 2. Preview -->
+    <section class="card" id="preview" aria-labelledby="preview-title" hidden>
+      <div class="card-head">
+        <h2 id="preview-title">Preview</h2>
+        <select id="anim" aria-label="Animation"></select>
+      </div>
+
+      <div id="stage" class="stage bg-checker">
+        <div class="stage-inner" id="stage-inner">
+          <canvas id="stage-canvas" class="pixel" aria-label="Animation preview"></canvas>
+          <div class="guide ref" id="guide-ref" hidden><span></span></div>
+          <div class="guide cur" id="guide-cur" hidden><span></span></div>
+        </div>
+        <span class="fit-note" id="fit-note" hidden></span>
+      </div>
+
+      <div class="transport">
+        <button type="button" class="btn icon" id="prev" title="Previous frame (←)" aria-label="Previous frame">◀◀</button>
+        <button type="button" class="btn primary play" id="play" aria-label="Play">Play</button>
+        <button type="button" class="btn icon" id="next" title="Next frame (→)" aria-label="Next frame">▶▶</button>
+        <output id="counter" class="counter">–</output>
+        <output id="drift" class="drift" title="How far this frame's feet sit from the baseline"></output>
+      </div>
+
+      <label class="fps">
+        <span>FPS</span>
+        <input id="fps" type="range" min="4" max="24" step="1">
+        <output id="fps-value">8</output>
+      </label>
+
+      <div class="toolbar">
+        <div class="toggles">
+          <button type="button" class="btn small toggle" id="reverse" aria-pressed="false" title="Play backwards">Reverse</button>
+          <button type="button" class="btn small toggle" id="pingpong" aria-pressed="false" title="Play forward then back (1-2-3-2)">Ping-Pong</button>
+          <button type="button" class="btn small toggle" id="baseline" aria-pressed="true" title="Show where the feet should land">Baseline</button>
+        </div>
+        <div class="seg small" role="radiogroup" aria-label="Zoom" id="zoom">
+          <button type="button" role="radio" data-zoom="1">1×</button>
+          <button type="button" role="radio" data-zoom="2">2×</button>
+          <button type="button" role="radio" data-zoom="4">4×</button>
+        </div>
+        <div class="swatches" role="radiogroup" aria-label="Background" id="bg">
+          <button type="button" role="radio" data-bg="checker" title="Checkerboard" aria-label="Checkerboard background"></button>
+          <button type="button" role="radio" data-bg="dark" title="Dark" aria-label="Dark background"></button>
+          <button type="button" role="radio" data-bg="light" title="Light: shows dark fringes" aria-label="Light background"></button>
+          <button type="button" role="radio" data-bg="magenta" title="Magenta: shows white or semi-transparent edges" aria-label="Magenta background"></button>
+        </div>
+      </div>
+
+      <div id="filmstrip" class="filmstrip" role="list" aria-label="Frames: click to drop or restore a frame"></div>
+      <p class="hint keys">Click a frame to drop it from the loop · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>Space</kbd> play · <kbd>X</kbd> drop current</p>
+    </section>
+
+    <!-- 3. Slice -->
+    <section class="card" id="slice" aria-labelledby="slice-title" hidden>
+      <div class="card-head">
+        <h2 id="slice-title">Slice</h2>
+        <div class="seg" role="radiogroup" aria-label="Slicing mode" id="mode">
+          <button type="button" role="radio" data-mode="grid">Grid</button>
+          <button type="button" role="radio" data-mode="auto">Auto-detect</button>
+          <button type="button" role="radio" data-mode="atlas">Atlas</button>
+        </div>
+      </div>
+
+      <div id="grid-opts" class="opts">
+        <label class="field wide">Preset
+          <select id="preset"></select>
+        </label>
+        <p id="preset-hint" class="hint" hidden></p>
+        <div class="seg small" role="radiogroup" aria-label="Grid by" id="grid-by">
+          <button type="button" role="radio" data-by="count">Rows × columns</button>
+          <button type="button" role="radio" data-by="size">Cell size</button>
+        </div>
+        <div class="fields">
+          <label class="field by-count">Columns<input id="cols" type="number" min="1" max="256" step="1" inputmode="numeric"></label>
+          <label class="field by-count">Rows<input id="rows" type="number" min="1" max="256" step="1" inputmode="numeric"></label>
+          <label class="field by-size">Cell W<input id="cell-w" type="number" min="1" max="8192" step="1" inputmode="numeric"></label>
+          <label class="field by-size">Cell H<input id="cell-h" type="number" min="1" max="8192" step="1" inputmode="numeric"></label>
+          <label class="field">Margin<input id="margin" type="number" min="0" max="512" step="1" inputmode="numeric"></label>
+          <label class="field">Gap<input id="gap" type="number" min="0" max="512" step="1" inputmode="numeric"></label>
+        </div>
+      </div>
+
+      <div id="auto-opts" class="opts" hidden>
+        <div class="fields">
+          <label class="field">Alpha ≥<input id="auto-alpha" type="number" min="0" max="254" step="1"></label>
+          <label class="field">Join (px)<input id="auto-join" type="number" min="0" max="16" step="1"></label>
+          <label class="field">Min area<input id="auto-min" type="number" min="1" max="100000" step="1"></label>
+          <label class="field">Background
+            <select id="auto-bg">
+              <option value="alpha">Transparent</option>
+              <option value="solid">Flat colour</option>
+            </select>
+          </label>
+        </div>
+        <label class="field wide">Align frames
+          <select id="auto-align">
+            <option value="feet">Feet (bottom centre)</option>
+            <option value="center">Centre</option>
+            <option value="row">As placed in the row</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="atlas-opts" class="opts" hidden>
+        <p id="atlas-info" class="hint"></p>
+        <label class="btn small" for="file">Add .json / .xml atlas…</label>
+      </div>
+
+      <label class="field wide">Animations
+        <select id="split"></select>
+      </label>
+      <p id="slice-info" class="hint" aria-live="polite"></p>
+    </section>
+
+    <!-- 4. Sheet -->
+    <section class="card" id="sheet" aria-labelledby="sheet-title" hidden>
+      <details open>
+        <summary><h2 id="sheet-title">Sheet</h2><span id="sheet-meta" class="meta"></span></summary>
+        <div class="sheet-scroll">
+          <div class="sheet-wrap" id="sheet-wrap">
+            <svg id="sheet-overlay" class="overlay" aria-label="Frame outlines: click to drop or restore a frame"></svg>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 5. Export -->
+    <section class="card" id="export" aria-labelledby="export-title" hidden>
+      <div class="card-head">
+        <h2 id="export-title">Export</h2>
+        <label class="name-field">Name<input id="base-name" type="text" spellcheck="false" autocomplete="off"></label>
+      </div>
+      <div class="exports">
+        <button type="button" class="btn primary" data-export="gif">Transparent GIF<small id="gif-meta"></small></button>
+        <button type="button" class="btn" data-export="zip">PNG frames .zip<small>numbered, 1×</small></button>
+        <button type="button" class="btn" data-export="sheet">Sheet .png<small>for engine files</small></button>
+      </div>
+      <h3>Engine files</h3>
+      <div class="exports">
+        <button type="button" class="btn" data-export="tres">Godot 4 .tres<small>SpriteFrames</small></button>
+        <button type="button" class="btn" data-export="json">Atlas JSON<small>TexturePacker · Phaser</small></button>
+        <button type="button" class="btn" data-export="xml">Sparrow XML<small>FNF · HaxeFlixel</small></button>
+      </div>
+      <p class="hint" id="export-hint">Exports follow the loop on screen: dropped frames, Reverse and Ping-Pong. Engine files point to <code id="sheet-file">sprite.png</code>, so save the sheet next to them.</p>
+    </section>
+
+    <details class="card about" id="about">
+      <summary><h2>About &amp; privacy</h2></summary>
+      <p>SpriteAI.io Sprite Sheet Inspector runs entirely in this panel. Images and atlas files are decoded on your device and never uploaded. There is no account, no analytics and no remote code.</p>
+      <p>When you use <b>Inspect Sprite Sheet (SpriteAI.io)</b> on an image, this panel asks that image's own website for the file, without cookies, exactly once. Preferences (FPS, zoom, background, slicing values) are kept in Chrome's local extension storage.</p>
+      <p><a href="https://spriteai.io/privacy?utm_source=chrome_ext#chrome-extension" target="_blank" rel="noopener">Privacy policy</a> · <a href="mailto:support@spriteai.io">support@spriteai.io</a> · v<span id="version">2.0.0</span></p>
+      <p class="credits">Sample sprites: SpriteAI.io starter packs (CC BY 4.0). Fonts: Geist, Geist Mono, Pixelify Sans (SIL OFL 1.1). GIF encoder: gifenc (MIT). SpriteAI.io is independent from sprite-ai.art and spriteai.art.</p>
+    </details>
+  </main>
+
+  <footer class="dock" aria-label="SpriteAI.io studio">
+    <a class="btn" href="https://spriteai.io/pixel-editor?utm_source=chrome_ext" target="_blank" rel="noopener">Edit in Pixel Editor <span aria-hidden="true">↗</span></a>
+    <a class="btn primary" href="https://spriteai.io/sprite-sheet-generator?utm_source=chrome_ext" target="_blank" rel="noopener">Generate Full Sheets <span aria-hidden="true">↗</span></a>
+    <a class="btn ghost rpg" href="https://spriteai.io/rpg-maker-sprite-generator?utm_source=chrome_ext" target="_blank" rel="noopener" title="RPG Maker MZ/MV character sheets, face sets and SV battlers on SpriteAI.io">RPG Maker MZ sheets · faces · battlers <span aria-hidden="true">↗</span></a>
+  </footer>
+
+  <div class="dropping" id="dropping" hidden><span>Drop to inspect</span></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

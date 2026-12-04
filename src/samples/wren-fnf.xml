@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="wren-fnf.png">
+	<SubTexture name="Wren idle0000" x="2" y="2" width="92" height="158" frameX="-1" frameY="-2" frameWidth="94" frameHeight="160"/>
+	<SubTexture name="Wren idle0001" x="96" y="2" width="92" height="159" frameX="-1" frameY="-1" frameWidth="94" frameHeight="160"/>
+	<SubTexture name="Wren idle0002" x="190" y="2" width="94" height="159" frameX="0" frameY="-1" frameWidth="94" frameHeight="160"/>
+	<SubTexture name="Wren idle0003" x="286" y="2" width="93" height="158" frameX="0" frameY="-2" frameWidth="94" frameHeight="160"/>
+	<SubTexture name="Wren idle0004" x="381" y="2" width="92" height="157" frameX="-1" frameY="-3" frameWidth="94" frameHeight="160"/>
+	<SubTexture name="Wren idle0005" x="475" y="2" width="93" height="158" frameX="-1" frameY="-2" frameWidth="94" frameHeight="160"/>
+	<SubTexture name="Wren walk0000" x="2" y="163" width="97" height="157" frameX="-1" frameY="-1" frameWidth="98" frameHeight="160"/>
+	<SubTexture name="Wren walk0001" x="101" y="163" width="90" height="159" frameX="-3" frameY="-1" frameWidth="98" frameHeight="160"/>
+	<SubTexture name="Wren walk0002" x="193" y="163" width="84" height="159" frameX="-2" frameY="-1" frameWidth="98" frameHeight="160"/>
+	<SubTexture name="Wren walk0003" x="279" y="163" width="80" height="159" frameX="-3" frameY="-1" frameWidth="98" frameHeight="160"/>
+	<SubTexture name="Wren walk0004" x="361" y="163" width="86" height="160" frameX="-3" frameY="0" frameWidth="98" frameHeight="160"/>
+	<SubTexture name="Wren walk0005" x="449" y="163" width="78" height="160" frameX="-6" frameY="0" frameWidth="98" frameHeight="160"/>
+	<SubTexture name="Wren walk0006" x="529" y="163" width="83" height="160" frameX="-5" frameY="0" frameWidth="98" frameHeight="160"/>
+	<SubTexture name="Wren walk0007" x="2" y="325" width="93" height="157" frameX="-3" frameY="-3" frameWidth="98" frameHeight="160"/>
+</TextureAtlas>

@@ -1,0 +1,88 @@
+# Sprite Sheet Inspector (`sprite-sheet-inspector`)
+
+A free, **100% offline Chrome Side Panel extension** for slicing sprite sheets, checking **foot-baseline animation jitter**, unpacking animated GIFs locally, and exporting **transparent GIF**, **numbered PNG frames (`.zip`)**, **Friday Night Funkin' / HaxeFlixel Sparrow XML**, **TexturePacker / Aseprite Atlas JSON**, and **Godot 4 `SpriteFrames` (`.tres`)**—with **zero server uploads, zero login, zero analytics, and zero website host permissions**.
+
+- **Chrome Web Store:** [Install SpriteAI.io Sprite Sheet Inspector](https://chromewebstore.google.com/detail/hhcfpjadcakdminnbaaddcnbbaeildjp)
+- **Browser tools (no extension needed):** [Sprite Sheet Slicer](https://spriteai.io/sprite-sheet-slicer) · [GIF to Sprite Sheet](https://spriteai.io/gif-to-sprite) · [Video to Sprite Sheet](https://spriteai.io/video-to-sprite-sheet) · [Pixel Art Editor](https://spriteai.io/pixel-editor)
+
+Maintained by **[SpriteAI.io](https://spriteai.io)** (independent from `sprite-ai.art` and `spriteai.art`).
+
+---
+
+## Problems This Extension Solves Offline
+
+| Developer Pain Point | How Sprite Sheet Inspector Handles It Locally |
+| --- | --- |
+| **Attack / walk animation foot jitter** | Built-in **Baseline guide** flags every frame whose feet drift vertically up or down; click any bad frame to drop it from the loop before exporting |
+| **Friday Night Funkin' (FNF) Sparrow XML slicing & export** | Reads and exports **Sparrow XML** (including trimmed and rotated subtextures) with instant animation playback |
+| **Unpacking GIFs or uneven sprite atlases without uploading** | Drag, paste (`Ctrl/⌘+V`), or right-click PNG, WebP, JPG, animated GIF/WebP, TexturePacker JSON, Aseprite JSON (`frameTags`), or Sparrow XML—100% on-device |
+| **Quick RPG Maker & multi-direction QA** | One-click presets for 4-direction, 8-direction, pixel strips, and `32×32` / `48×48` RPG Maker grids with crisp 1×/2×/4× nearest-neighbor zoom |
+| **Checking white halos / fringes** | Switch instantly between checkerboard, dark, light, and magenta preview backgrounds |
+
+---
+
+## Offline Export Formats
+
+Every export respects your live loop edits (dropped frames, Reverse, and Ping-Pong):
+
+- **Transparent looping GIF**
+- **Numbered PNG frames (`.zip`)**
+- **Godot 4 `SpriteFrames` (`.tres`)**
+- **Sparrow XML** (Friday Night Funkin' / HaxeFlixel)
+- **Atlas JSON** (TexturePacker / Phaser, with Aseprite-style `frameTags`)
+- **Full sprite sheet as PNG**
+
+---
+
+## Privacy & Minimal Permissions
+
+| Permission | Purpose | Uploads / Tracking |
+| --- | --- | --- |
+| `sidePanel` | Displays the inspector inside Chrome's native side panel | None |
+| `contextMenus` | Adds one image right-click entry: *"Inspect Sprite Sheet (SpriteAI.io)"* | None |
+| `storage` | Passes the clicked image URL in session memory and saves local UI preferences (FPS, zoom, grid) | None |
+| `host_permissions` | **Not requested** (no `<all_urls>`, no `activeTab`, no content scripts) | None |
+
+If a website blocks cross-origin pixel reads (CORS), the panel shows one-step paste (`Ctrl/⌘+V`) or drag-and-drop instructions instead of requesting intrusive host permissions.
+
+---
+
+## Build & Load Unpacked Locally
+
+Requires **Node.js 20+**.
+
+```bash
+# Run unit tests & package integrity checks
+npm test
+npm run check
+```
+
+1. Open `chrome://extensions/` and enable **Developer mode**.
+2. Click **Load unpacked** and choose the `src/` directory in this repository.
+3. Click the **SpriteAI.io** toolbar icon and click **"Try a sample"** (includes pixel strip, FNF Sparrow XML atlas, and loose sprites).
+
+---
+
+## FAQ
+
+**How do I check why my 6-frame attack animation jitters vertically before importing into Godot or Unity?**  
+Drop the sheet into the side panel, toggle the **Baseline** guide on, step frame-by-frame with `←` and `→`, spot frames shifted up/down relative to the baseline, exclude broken frames, and export clean PNG frames or `.tres`.
+
+**Can I convert an animated GIF or local MP4 clip to a sprite sheet without uploading it to any server?**  
+Yes—drop an animated GIF directly into this extension, or use our free local browser tools at [spriteai.io/gif-to-sprite](https://spriteai.io/gif-to-sprite) and [spriteai.io/video-to-sprite-sheet](https://spriteai.io/video-to-sprite-sheet). Both process frames locally in your browser.
+
+**Does this extension generate AI sprites?**  
+No. This extension is strictly an offline inspector, slicer, and exporter. For web-based sprite generation and engine exports, see [spriteai.io](https://spriteai.io).
+
+---
+
+## Related Links
+
+- [SpriteAI.io Browser Sprite Sheet Slicer](https://spriteai.io/sprite-sheet-slicer)
+- [SpriteAI Unity Importer (`.unitypackage`)](https://github.com/spriteai-org/spriteai-unity-importer)
+
+---
+
+## License
+
+Extension source code is released under the [MIT License](LICENSE). Bundled fonts (`Geist`, `Geist Mono`, `Pixelify Sans`) retain their OFL licenses in `src/fonts/`, and `gifenc` retains its MIT license in `src/vendor/gifenc/LICENSE.md`.

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "SpriteAI.io — Sprite Sheet Inspector, Slicer & GIF Export",
+  "short_name": "SpriteAI.io",
+  "version": "2.0.0",
+  "description": "Slice & animate sprite sheets in a side panel: grid, auto-detect, atlas, RPG Maker presets. Export GIF, PNG frames, Godot .tres.",
+  "minimum_chrome_version": "116",
+  "homepage_url": "https://spriteai.io/",
+  "permissions": ["sidePanel", "contextMenus", "storage"],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Open SpriteAI.io Sprite Sheet Inspector",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "panel/panel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

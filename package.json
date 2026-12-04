@@ -1,0 +1,16 @@
+{
+  "name": "spriteai-chrome-extension",
+  "version": "2.0.0",
+  "private": true,
+  "description": "SpriteAI.io Sprite Sheet Inspector: a local, offline Chrome side panel for slicing, previewing and exporting sprite sheets.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "icons": "node scripts/icons.mjs",
+    "test": "node scripts/test.mjs",
+    "check": "node scripts/package.mjs --check",
+    "package": "node scripts/test.mjs && node scripts/package.mjs"
+  }
+}
