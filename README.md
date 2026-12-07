@@ -5,7 +5,7 @@ A free, **100% offline Chrome Side Panel extension** for slicing sprite sheets, 
 - **Chrome Web Store:** [Install SpriteAI.io Sprite Sheet Inspector](https://chromewebstore.google.com/detail/hhcfpjadcakdminnbaaddcnbbaeildjp)
 - **Browser tools (no extension needed):** [Sprite Sheet Slicer](https://spriteai.io/sprite-sheet-slicer) · [GIF to Sprite Sheet](https://spriteai.io/gif-to-sprite) · [Video to Sprite Sheet](https://spriteai.io/video-to-sprite-sheet) · [Pixel Art Editor](https://spriteai.io/pixel-editor)
 
-Maintained by **[SpriteAI.io](https://spriteai.io)** (independent from `sprite-ai.art` and `spriteai.art`).
+Maintained by **[SpriteAI.io](https://spriteai.io)**.
 
 ---
 
