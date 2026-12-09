@@ -79,7 +79,10 @@ No. This extension is strictly an offline inspector, slicer, and exporter. For w
 ## Related Links
 
 - [SpriteAI.io Browser Sprite Sheet Slicer](https://spriteai.io/sprite-sheet-slicer)
+- [Pixel Art Grid Fixer (Remove Fake Checkerboards & Mixels)](https://github.com/spriteai-org/pixel-art-grid-fixer)
+- [RPG Maker MZ/MV Sprite Sheet Spec, Templates & Validator](https://github.com/spriteai-org/rpg-maker-mz-sprite-sheet-spec)
 - [SpriteAI Unity Importer (`.unitypackage`)](https://github.com/spriteai-org/spriteai-unity-importer)
+- [Godot 4 Sprite Sheet Starter (+ CC BY 4.0 Packs)](https://github.com/spriteai-org/godot-4-sprite-sheet-starter)
 
 ---
 
