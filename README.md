@@ -9,6 +9,22 @@ Maintained by **[SpriteAI.io](https://spriteai.io)**.
 
 ---
 
+## Check a walk cycle frame by frame
+
+![Pixel Wren in Sprite Sheet Inspector with the baseline guide and eight frame thumbnails](assets/demo/pixel-wren-inspector.gif)
+
+Open **Pixel strip** or load the [original 384 × 48 PNG](assets/demo/pixel-wren-walk.png).
+Pause the loop, enable **Baseline** and use the arrow keys to step through
+eight 48 × 48 cells. On [frame 1](assets/demo/pixel-wren-baseline.jpg) the lowest
+visible pixel is one pixel above the guide at y = 47. Step to frame 2 to see it
+meet the guide. Check the pose before deciding whether to adjust a frame.
+
+[Pixel Wren by SpriteAI.io](https://spriteai.io/free-sprite-sheets) is licensed
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The PNG is unchanged. The recording and screenshot show it in the Inspector.
+
+---
+
 ## Problems This Extension Solves Offline
 
 | Developer Pain Point | How Sprite Sheet Inspector Handles It Locally |
