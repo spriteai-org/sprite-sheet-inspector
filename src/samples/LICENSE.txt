@@ -1,0 +1,12 @@
+CC0 1.0 Universal (CC0 1.0) — Public Domain Dedication
+Starter Pack by SpriteAI.io (https://spriteai.io/free-sprite-sheets)
+
+To the extent possible under law, SparkMesh LLC (operating https://spriteai.io)
+has waived all copyright and related or neighboring rights to the sprite sheets,
+individual PNG frames, and JSON timing files included in this starter pack.
+
+You may copy, modify, distribute, and use these files in personal, open-source,
+and commercial games or software without asking permission and with NO
+attribution required.
+
+Full legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode

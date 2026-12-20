@@ -19,8 +19,8 @@ eight 48 × 48 cells. On [frame 1](assets/demo/pixel-wren-baseline.jpg) the lowe
 visible pixel is one pixel above the guide at y = 47. Step to frame 2 to see it
 meet the guide. Check the pose before deciding whether to adjust a frame.
 
-[Pixel Wren by SpriteAI.io](https://spriteai.io/free-sprite-sheets) is licensed
-under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Pixel Wren by SpriteAI.io](https://spriteai.io/free-sprite-sheets) is available
+under [CC0 1.0 Public Domain (zero attribution)](src/samples/LICENSE.txt).
 The PNG is unchanged. The recording and screenshot show it in the Inspector.
 
 ---
@@ -45,7 +45,7 @@ Every export respects your live loop edits (dropped frames, Reverse, and Ping-Po
 - **Numbered PNG frames (`.zip`)**
 - **Godot 4 `SpriteFrames` (`.tres`)**
 - **Sparrow XML** (Friday Night Funkin' / HaxeFlixel)
-- **Atlas JSON** (TexturePacker / Phaser, with Aseprite-style `frameTags`)
+- **Atlas JSON** (TexturePacker / Phaser, with Aseprite-style animation ranges in `meta.frameTags`)
 - **Full sprite sheet as PNG**
 
 ---
@@ -98,10 +98,12 @@ No. This extension is strictly an offline inspector, slicer, and exporter. For w
 - [Pixel Art Grid Fixer (Remove Fake Checkerboards & Mixels)](https://github.com/spriteai-org/pixel-art-grid-fixer)
 - [RPG Maker MZ/MV Sprite Sheet Spec, Templates & Validator](https://github.com/spriteai-org/rpg-maker-mz-sprite-sheet-spec)
 - [SpriteAI Unity Importer (`.unitypackage`)](https://github.com/spriteai-org/spriteai-unity-importer)
-- [Godot 4 Sprite Sheet Starter (+ CC BY 4.0 Packs)](https://github.com/spriteai-org/godot-4-sprite-sheet-starter)
+- [Godot 4 Sprite Sheet Starter (+ CC0 Packs)](https://github.com/spriteai-org/godot-4-sprite-sheet-starter)
 
 ---
 
 ## License
+
+The [sample sprites](src/samples/ATTRIBUTION.txt) come from SpriteAI.io starter packs released under CC0 1.0 Public Domain (zero attribution).
 
 Extension source code is released under the [MIT License](LICENSE). Bundled fonts (`Geist`, `Geist Mono`, `Pixelify Sans`) retain their OFL licenses in `src/fonts/`, and `gifenc` retains its MIT license in `src/vendor/gifenc/LICENSE.md`.

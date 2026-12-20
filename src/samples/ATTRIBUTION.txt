@@ -1,3 +1,7 @@
-Art: SpriteAI.io, CC BY 4.0.
-https://spriteai.io/free-sprite-sheets
-https://creativecommons.org/licenses/by/4.0/
+The sample sprites use art from the Pixel Wren, Slime and Wren starter
+packs by SpriteAI.io, including repacked frames for the slicing examples.
+
+CC0 1.0 Public Domain (zero attribution)
+You can modify the sprites and use them in commercial games without credit.
+See LICENSE.txt for the official dedication.
+Source: https://spriteai.io/free-sprite-sheets
